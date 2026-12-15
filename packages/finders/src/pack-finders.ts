@@ -4,14 +4,15 @@ import type { FieldValue, PackManifest, PackRecord, PackSource, PackSourceEntry,
 export { ADULT_CHANGE_KEYS, adultChangeVerdict };
 export type { AdultChangeVerdict };
 
-export type FinderKind = "washroom" | "parking" | "changing" | "charging" | "repair";
-export const FINDER_KINDS: readonly FinderKind[] = ["washroom", "parking", "changing", "charging", "repair"];
-export const FINDER_KIND_KEYS: Record<FinderKind, "finder.pack.kind.washroom" | "finder.pack.kind.parking" | "finder.pack.kind.changing" | "finder.pack.kind.charging" | "finder.pack.kind.repair"> = {
+export type FinderKind = "washroom" | "parking" | "changing" | "charging" | "repair" | "rest";
+export const FINDER_KINDS: readonly FinderKind[] = ["washroom", "parking", "changing", "charging", "repair", "rest"];
+export const FINDER_KIND_KEYS: Record<FinderKind, "finder.pack.kind.washroom" | "finder.pack.kind.parking" | "finder.pack.kind.changing" | "finder.pack.kind.charging" | "finder.pack.kind.repair" | "finder.pack.kind.rest"> = {
   washroom: "finder.pack.kind.washroom",
   parking: "finder.pack.kind.parking",
   changing: "finder.pack.kind.changing",
   charging: "finder.pack.kind.charging",
   repair: "finder.pack.kind.repair",
+  rest: "finder.pack.kind.rest",
 };
 export type FinderLang = "en" | "fr";
 export interface FinderRequest {
@@ -62,6 +63,16 @@ export const WASHROOM_KEYS = [
 const PARKING_KEYS = ["name", "amenity", "parking", "capacity_disabled", "wheelchair", "access", "surface", "fee"];
 const CHARGING_KEYS = ["name", "wheelchair_charging", "mobility_device_charging", "charging_point", "power_supply", "socket", "access", "opening_hours"];
 const REPAIR_KEYS = ["name", "wheelchair_repair", "mobility_device_repair", "repair", "service", "shop", "access", "opening_hours"];
+/**
+ * Places to stop on the way: benches, shelters, picnic tables and drinking
+ * water, as OpenStreetMap records them. A shelter is a roof, not a promise of
+ * shade, and no source records sensory spaces, so neither is claimed.
+ */
+export const REST_KEYS = ["name", "category", "backrest", "armrest", "shelter_type", "covered", "wheelchair", "access", "opening_hours"] as const;
+const REST_TAGS: Readonly<Record<string, readonly string[]>> = {
+  amenity: ["bench", "shelter", "drinking_water"],
+  leisure: ["picnic_table"],
+};
 const TRUE = new Set(["yes", "true", "1", "designated"]);
 const FALSE = new Set(["no", "false", "0"]);
 const recognised = (value: unknown): boolean => value !== null && value !== undefined && value !== "UNKNOWN" && value !== "";
@@ -71,13 +82,30 @@ const has = (record: PackRecord, key: string): boolean => recognised(read(record
 const isYes = (value: unknown): boolean => TRUE.has(scalar(value));
 const isNo = (value: unknown): boolean => FALSE.has(scalar(value));
 
+/**
+ * An OpenStreetMap tag as the pack records it. The importer writes the main
+ * tag as a pair, `category_group` (the key, such as "amenity") and `category`
+ * (the value, such as "parking"); a record may also carry the tag under its
+ * own name. Empty when neither says anything.
+ */
+export function tagValue(record: PackRecord, key: string): string {
+  const own = read(record, key);
+  if (recognised(own)) return scalar(own);
+  if (scalar(read(record, "category_group")) !== key) return "";
+  const value = read(record, "category");
+  return recognised(value) ? scalar(value) : "";
+}
+
 
 /** A kind requires source-backed evidence; merely being a venue is not enough. */
 export function supportsKind(record: PackRecord, kind: FinderKind): boolean {
-  if (kind === "washroom") return record.tranche === "washroom" || (record.tranche === "venue" && scalar(read(record, "amenity")) === "toilets");
-  if (kind === "parking") return record.tranche === "venue" && (scalar(read(record, "amenity")) === "parking" || has(record, "capacity_disabled"));
+  if (kind === "washroom") return record.tranche === "washroom" || (record.tranche === "venue" && tagValue(record, "amenity") === "toilets");
+  if (kind === "parking") return record.tranche === "venue" && (tagValue(record, "amenity") === "parking" || has(record, "capacity_disabled"));
   if (kind === "changing") {
-    return (record.tranche === "washroom" || scalar(read(record, "amenity")) === "toilets") && adultChangeVerdict(record) !== null;
+    return (record.tranche === "washroom" || tagValue(record, "amenity") === "toilets") && adultChangeVerdict(record) !== null;
+  }
+  if (kind === "rest") {
+    return record.tranche === "venue" && Object.entries(REST_TAGS).some(([key, values]) => values.includes(tagValue(record, key)));
   }
   if (kind === "charging") return CHARGING_KEYS.slice(1, 6).some((key) => has(record, key));
   return REPAIR_KEYS.slice(1, 6).some((key) => has(record, key));
@@ -105,6 +133,7 @@ function keysFor(kind: FinderKind): readonly string[] {
   if (kind === "parking") return PARKING_KEYS;
   if (kind === "changing") return ["name", "changing_table", "changing_table:adult", "adult_changing_table", "wheelchair", "access"];
   if (kind === "charging") return CHARGING_KEYS;
+  if (kind === "rest") return REST_KEYS;
   return REPAIR_KEYS;
 }
 function rowFor(record: PackRecord, kind: FinderKind, needs: readonly string[], broaden: boolean, sources: Map<string, PackSourceEntry>): PackFinderRow {

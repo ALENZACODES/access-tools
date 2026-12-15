@@ -327,6 +327,7 @@ export const FINDER_COPY = {
   "finder.pack.kind.changing": { en: "Changing tables", fr: "Tables à langer et de changement" },
   "finder.pack.kind.charging": { en: "Charging", fr: "Recharge" },
   "finder.pack.kind.repair": { en: "Repair and supplies", fr: "Réparation et fournitures" },
+  "finder.pack.kind.rest": { en: "Benches, shelters and water", fr: "Bancs, abris et eau potable" },
 
   "finder.pack.known-yes": { en: "Known adult change tables", fr: "Tables à langer pour adultes connues" },
   "finder.pack.unknown-group": { en: "Unknown", fr: "Inconnu" },

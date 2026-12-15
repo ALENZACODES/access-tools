@@ -13,7 +13,7 @@ import type { PackSource } from "./pack-types.js";
  * with no source, licence, date, or prototype-cache tier (0, 1, or E) is
  * left out. Nothing is filled in.
  */
-export const SHELL_FINDER_KINDS = ["washroom", "parking", "charging", "repair", "adult-change"] as const;
+export const SHELL_FINDER_KINDS = ["washroom", "parking", "charging", "repair", "adult-change", "rest"] as const;
 export type ShellFinderKind = (typeof SHELL_FINDER_KINDS)[number];
 
 /** Successful search with no sourced hits. Not modules.ready, and not “not available yet.” */

@@ -21,7 +21,7 @@ export type { FinderEntry } from "./react/Finders.js";
 
 export { createFindersModule } from "./react/pack-module.js";
 export { PackFindersPage } from "./react/PackFindersPage.js";
-export { queryPackFinders, WASHROOM_KEYS, supportsKind } from "./pack-finders.js";
+export { queryPackFinders, WASHROOM_KEYS, REST_KEYS, supportsKind, tagValue } from "./pack-finders.js";
 export type { FinderKind, FinderRequest, PackFinderRow, PackFinderResult } from "./pack-finders.js";
 export type { PackSource, PackRecord, PackManifest } from "./pack-types.js";
 export { searchFindersForShell, SHELL_FINDER_KINDS, FINDERS_NO_MATCHES } from "./shell.js";
