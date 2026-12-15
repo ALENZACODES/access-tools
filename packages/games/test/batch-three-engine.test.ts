@@ -58,11 +58,12 @@ function playWrong(session: GameSession): GameSession {
 describe("third batch catalogue", () => {
   it("adds six games after the first nineteen, with original names and the shared notes", () => {
     expect(BATCH_THREE_CATALOG.map((game) => game.name)).toEqual(NEW_NAMES);
-    expect(GAME_LIBRARY.map((game) => game.id)).toEqual([...CATALOG, ...BATCH_TWO_CATALOG, ...BATCH_THREE_CATALOG].map((game) => game.id));
-    expect(GAME_LIBRARY).toHaveLength(25);
-    expect(new Set(GAME_LIBRARY.map((game) => game.id)).size).toBe(25);
-    expect(new Set(GAME_LIBRARY.map((game) => game.name)).size).toBe(25);
-    expect(new Set(GAME_LIBRARY.map((game) => game.taskFamily)).size).toBe(25);
+    // The fourth batch follows the third; its own test checks it.
+    expect(GAME_LIBRARY.map((game) => game.id).slice(0, 25)).toEqual([...CATALOG, ...BATCH_TWO_CATALOG, ...BATCH_THREE_CATALOG].map((game) => game.id));
+    expect(GAME_LIBRARY).toHaveLength(32);
+    expect(new Set(GAME_LIBRARY.map((game) => game.id)).size).toBe(32);
+    expect(new Set(GAME_LIBRARY.map((game) => game.name)).size).toBe(32);
+    expect(new Set(GAME_LIBRARY.map((game) => game.taskFamily)).size).toBe(32);
     for (const game of BATCH_THREE_CATALOG) {
       expect(metaById(game.id)).toBe(game);
       expect(game.timingNote.en).toMatch(/Untimed/);
@@ -86,7 +87,7 @@ describe("third batch catalogue", () => {
 
   it("registers the new games in the hub list, search, filters, Surprise me, and the daily set", () => {
     expect(filterGames("all", []).map((game) => game.name)).toEqual(GAME_LIBRARY.map((game) => game.name));
-    expect(filterGames("short", []).length).toBe(25);
+    expect(filterGames("short", []).length).toBe(32);
     expect(filterGames("favourites", ["grid-gap"]).map((game) => game.name)).toEqual(["Grid Gap"]);
     expect(searchGames("tally").map((game) => game.id)).toEqual(["tally-row"]);
     expect(searchGames("jour de la semaine").map((game) => game.id)).toEqual(["day-hop"]);
