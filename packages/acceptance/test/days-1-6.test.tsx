@@ -241,7 +241,7 @@ describe("Day 6", () => {
     for (const hit of flagged) {
       const place = placeById(hit.placeId);
       expect(place?.entrance.stepFree.value).not.toBe("yes");
-      expect(hit.profileNotes.join(" ")).toContain("Profile setting “Chair type: Power wheelchair”");
+      expect(hit.profileNotes.join(" ")).toContain("Profile setting “Chair type: Power chair”");
     }
     // A flag does not hide a record.
     expect(power.hits.length).toBe(base.hits.length);

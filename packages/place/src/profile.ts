@@ -132,7 +132,7 @@ export function profilePlaceReasons(place: PlaceRecord, profile: EquipmentProfil
 }
 
 /**
- * A power wheelchair flags an entrance that is not recorded as step-free.
+ * A power chair flags an entrance that is not recorded as step-free.
  * It is a note, not a filter: the record stays visible and Unknown stays Unknown.
  * When "Step-free required" is also set, that setting already hides the record, so no second note is added.
  */

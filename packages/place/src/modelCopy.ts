@@ -406,14 +406,14 @@ export const MODEL_COPY = {
   },
   "profile.chair": { en: "Chair type", fr: "Type de fauteuil" },
   "profile.chair-hint": {
-    en: "Stored on this device. A power wheelchair adds a note when an entrance is not recorded as step-free. It does not hide records.",
-    fr: "Enregistré sur cet appareil. Un fauteuil roulant motorisé ajoute une note quand une entrée n’est pas enregistrée comme sans marche. Il ne cache aucune fiche.",
+    en: "Stored on this device. A power chair adds a note when an entrance is not recorded as step-free. It does not hide records.",
+    fr: "Enregistré sur cet appareil. Un fauteuil motorisé ajoute une note quand une entrée n’est pas enregistrée comme sans marche. Il ne cache aucune fiche.",
   },
   "profile.chair.unset": { en: "Not set", fr: "Non précisé" },
-  "profile.chair.manual": { en: "Manual wheelchair", fr: "Fauteuil roulant manuel" },
-  "profile.chair.power": { en: "Power wheelchair", fr: "Fauteuil roulant motorisé" },
+  "profile.chair.manual": { en: "Manual chair", fr: "Fauteuil manuel" },
+  "profile.chair.power": { en: "Power chair", fr: "Fauteuil motorisé" },
   "profile.chair.scooter": { en: "Mobility scooter", fr: "Quadriporteur" },
-  "profile.chair.other": { en: "Other wheelchair or scooter", fr: "Autre fauteuil ou scooter" },
+  "profile.chair.other": { en: "Other chair or scooter", fr: "Autre fauteuil ou scooter" },
   "profile.width": { en: "Chair width for door clearance (mm)", fr: "Largeur du fauteuil pour le passage de porte (mm)" },
   "profile.width-hint": {
     en: "Leave this blank to ignore door width. A missing measurement stays visible. A measured door that is narrower is not a match.",
@@ -468,7 +468,7 @@ export const MODEL_COPY = {
     fr: "Réglage du profil «\u00A0Largeur du fauteuil pour le passage de porte\u00A0». La porte mesurée est plus étroite que la largeur enregistrée, donc cette fiche n’est pas un résultat.",
   },
   "profile.note.power-step-free": {
-    en: "Profile setting “Chair type: Power wheelchair”. The entrance is not recorded as step-free. Unknown is not a match. Check with the place before you go.",
-    fr: "Réglage du profil «\u00A0Type de fauteuil\u00A0: Fauteuil roulant motorisé\u00A0». L’entrée n’est pas enregistrée comme sans marche. Inconnu n’est pas une correspondance. Contrôlez auprès du lieu avant de partir.",
+    en: "Profile setting “Chair type: Power chair”. The entrance is not recorded as step-free. Unknown is not a match. Check with the place before you go.",
+    fr: "Réglage du profil «\u00A0Type de fauteuil\u00A0: Fauteuil motorisé\u00A0». L’entrée n’est pas enregistrée comme sans marche. Inconnu n’est pas une correspondance. Contrôlez auprès du lieu avant de partir.",
   },
 } as const;
