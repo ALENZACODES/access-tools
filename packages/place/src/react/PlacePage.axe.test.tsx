@@ -2,11 +2,21 @@ import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
 import { useState } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { appendCorrection, correctionsFor, emptyLog } from "../corrections.js";
 import { fixturePack, FIXTURE_DAY, placeById } from "../fixtures.js";
 import type { ReportLog } from "../types.js";
 import { PlacePage } from "./PlacePage.js";
+
+/**
+ * jsdom has no canvas: getContext logs a "not implemented" error and returns
+ * undefined. axe asks for one for every text node and works without it.
+ * Returning no context gives axe the same answer without the logged errors,
+ * which slowed the scans. Every axe rule still runs.
+ */
+beforeAll(() => {
+  HTMLCanvasElement.prototype.getContext = (() => null) as HTMLCanvasElement["getContext"];
+});
 
 async function expectClean(container: HTMLElement) {
   document.documentElement.lang = "en";

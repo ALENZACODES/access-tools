@@ -23,7 +23,8 @@ export const PACK_FIELD_ALIASES: Record<PackFactName, readonly string[]> = {
   address: ["addr:full", "address", "addr:street"],
   stepFree: ["entrance:step_free", "step_free", "wheelchair:entrance", "wheelchair"],
   washroom: ["toilets:wheelchair", "wheelchair:toilet", "accessible_toilet", "washroom_accessible"],
-  doorWidth: ["door_clear_width_mm", "door_width_mm", "door:width", "entrance:width"],
+  // door_width is how the access-maps importer writes OpenStreetMap door:width.
+  doorWidth: ["door_clear_width_mm", "door_width_mm", "door:width", "door_width", "entrance:width"],
   changeTable: ["changing_table:adult", "adult_changing_table", "adult_change_table"],
   parking: ["parking:wheelchair", "disabled:parking", "accessible_parking", "parking:access"],
 };
