@@ -35,6 +35,14 @@ export interface SafetyPanelProps {
   snapshot?: OutageSnapshot;
   /** Defaults to window.localStorage. Pass null to keep everything in memory. */
   store?: KeyValueStore | null;
+  /**
+   * Inside a host app that has its own language switch. The panel then shows
+   * no second switch and leaves `<html lang>` to the host: a switch inside the
+   * page that changed and saved the whole app's language was a surprise, and
+   * two writers of `<html lang>` could disagree. Defaults to false, as in the
+   * standalone SafetyApp.
+   */
+  embedded?: boolean;
 }
 
 const isShare = (value: unknown): value is TripShare => decodeTripShare("ACCESS-TRIP-SHARE/1 " + JSON.stringify(value), new Date(0)).status !== "invalid";
@@ -76,9 +84,10 @@ export function SafetyPanel(props: SafetyPanelProps): JSX.Element {
   const [checkResult, setCheckResult] = useState<string>("");
   const [message, setMessage] = useState("");
 
+  const embedded = props.embedded === true;
   useEffect(() => {
-    document.documentElement.lang = language;
-  }, [language]);
+    if (!embedded) document.documentElement.lang = language;
+  }, [embedded, language]);
 
   useEffect(() => {
     const timer = setInterval(() => setTick((n) => n + 1), 15_000);
@@ -152,9 +161,11 @@ export function SafetyPanel(props: SafetyPanelProps): JSX.Element {
     <main lang={language} style={mainStyle}>
       <div style={{ display: "flex", justifyContent: "space-between", gap: "0.75rem", flexWrap: "wrap" }}>
         <h1 style={{ margin: 0 }}>{t("safety.title")}</h1>
-        <button type="button" onClick={() => props.onLanguage(language === "en" ? "fr" : "en")} style={buttonStyle}>
-          {language === "en" ? t("lang.show-french") : safetyCopy("lang.show-english", "fr")}
-        </button>
+        {embedded ? null : (
+          <button type="button" onClick={() => props.onLanguage(language === "en" ? "fr" : "en")} style={buttonStyle}>
+            {language === "en" ? t("lang.show-french") : safetyCopy("lang.show-english", "fr")}
+          </button>
+        )}
       </div>
       <p role="note" style={noteStyle}>
         {t("safety.boundary")}
