@@ -136,7 +136,7 @@ export const GAME_COPY = {
   "pair.next": { en: "Next step", fr: "Étape suivante" },
   "pair.match.prompt": {
     en: "Now: {current}. Two steps earlier: {earlier}. Is it the same symbol?",
-    fr: "Maintenant\u00A0: {current}. Deux étapes plus tôt\u00A0: {earlier}. Est-ce le même symbole?",
+    fr: "Maintenant\u00A0: {current}. Deux étapes plus tôt\u00A0: {earlier}. Est-ce le même symbole\u202F?",
   },
   "pair.match.detail": {
     en: "Yes and No are large targets. There is no time penalty.",
@@ -171,7 +171,7 @@ export const GAME_COPY = {
   "pattern.hint": { en: "Hint: filled shapes", fr: "Indice\u00A0: formes pleines" },
   "pattern.new": {
     en: "New item: filled square. Does the filled-shape rule include it?",
-    fr: "Nouvel élément\u00A0: carré plein. La règle des formes pleines l'inclut-elle?",
+    fr: "Nouvel élément\u00A0: carré plein. La règle des formes pleines l'inclut-elle\u202F?",
   },
   "pattern.new.detail": {
     en: "The word filled is written, not colour alone.",
@@ -186,7 +186,7 @@ export const GAME_COPY = {
   },
   "numbers.which": {
     en: "Which quantity is larger? Left: {left}. Right: {right}.",
-    fr: "Quelle quantité est plus grande? Gauche\u00A0: {left}. Droite\u00A0: {right}.",
+    fr: "Quelle quantité est plus grande\u202F? Gauche\u00A0: {left}. Droite\u00A0: {right}.",
   },
   "numbers.detail": { en: "The number and the bar are shown together.", fr: "Le nombre et la barre sont ensemble." },
   "numbers.left": { en: "Left, {value}", fr: "Gauche, {value}" },

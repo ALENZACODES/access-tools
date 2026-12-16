@@ -146,7 +146,7 @@ const fr: Copy = {
   },
   recordHeading: "Fiche d’accessibilité qui accompagne cette offre",
   knownSummary: (known, unknown) => `${known} consignée(s), ${unknown} inconnue(s).`,
-  noProvenance: "Aucune source : il n’existe aucune fiche d’accessibilité pour ce lieu de travail.",
+  noProvenance: "Aucune source\u00A0: il n’existe aucune fiche d’accessibilité pour ce lieu de travail.",
   facts: {
     stepFreeEntry: "Entrée sans marche",
     accessibleWashroom: "Toilettes accessibles",
@@ -177,7 +177,7 @@ const fr: Copy = {
   shiftEnd: "Fin du quart",
   serviceStart: "Début de votre service de transport (selon vous)",
   serviceEnd: "Fin de votre service de transport (selon vous)",
-  winter: "Avez-vous vérifié ce trajet en conditions hivernales ?",
+  winter: "Avez-vous vérifié ce trajet en conditions hivernales\u202F?",
   runCheck: "Afficher ce qui est connu",
   resultsHeading: "Ce qui est connu",
   commuteSummary: (known, unknown) =>
@@ -188,10 +188,10 @@ const fr: Copy = {
     serviceHours: "Quart par rapport aux heures de service",
     winter: "Hiver",
     workplaceEntry: "Entrée du lieu de travail",
-    planOutcome: "Résultat du planificateur : itinéraire",
-    planDuration: "Résultat du planificateur : durée",
-    planStepFree: "Résultat du planificateur : sans marche sur tout le parcours",
-    planWinter: "Résultat du planificateur : hiver",
+    planOutcome: "Résultat du planificateur\u00A0: itinéraire",
+    planDuration: "Résultat du planificateur\u00A0: durée",
+    planStepFree: "Résultat du planificateur\u00A0: sans marche sur tout le parcours",
+    planWinter: "Résultat du planificateur\u00A0: hiver",
   },
   missing: {
     "not-entered": "vous ne l’avez pas inscrit.",
@@ -203,25 +203,25 @@ const fr: Copy = {
   unknownItem: (name, reason) => `${name} : Inconnu — ${reason}`,
   youEntered: (name, value) => `${name} : ${value} (inscrit par vous).`,
   travelWithin: (travel, limit) =>
-    `Durée du trajet : les ${travel} minutes que vous avez inscrites respectent la limite de ${limit} minutes que vous avez inscrite. Seuls vos deux nombres sont comparés.`,
+    `Durée du trajet\u00A0: les ${travel} minutes que vous avez inscrites respectent la limite de ${limit} minutes que vous avez inscrite. Seuls vos deux nombres sont comparés.`,
   travelOver: (travel, limit) =>
-    `Durée du trajet : les ${travel} minutes que vous avez inscrites dépassent la limite de ${limit} minutes que vous avez inscrite. Seuls vos deux nombres sont comparés.`,
+    `Durée du trajet\u00A0: les ${travel} minutes que vous avez inscrites dépassent la limite de ${limit} minutes que vous avez inscrite. Seuls vos deux nombres sont comparés.`,
   hoursInside: (shift, service) =>
-    `Heures de service : le quart que vous avez inscrit (${shift}) se situe à l’intérieur des heures de service que vous avez inscrites (${service}). Seules les heures inscrites sont comparées. Cela ne confirme ni une réservation ni un déplacement.`,
+    `Heures de service\u00A0: le quart que vous avez inscrit (${shift}) se situe à l’intérieur des heures de service que vous avez inscrites (${service}). Seules les heures inscrites sont comparées. Cela ne confirme ni une réservation ni un déplacement.`,
   hoursOutside: (shift, service) =>
-    `Heures de service : le quart que vous avez inscrit (${shift}) ne se situe pas à l’intérieur des heures de service que vous avez inscrites (${service}). Seules les heures inscrites sont comparées.`,
-  winterChecked: "Hiver : vous avez indiqué avoir vérifié ce trajet en conditions hivernales.",
-  winterNotChecked: "Hiver : vous avez indiqué ne pas avoir vérifié ce trajet en conditions hivernales.",
+    `Heures de service\u00A0: le quart que vous avez inscrit (${shift}) ne se situe pas à l’intérieur des heures de service que vous avez inscrites (${service}). Seules les heures inscrites sont comparées.`,
+  winterChecked: "Hiver\u00A0: vous avez indiqué avoir vérifié ce trajet en conditions hivernales.",
+  winterNotChecked: "Hiver\u00A0: vous avez indiqué ne pas avoir vérifié ce trajet en conditions hivernales.",
   entryRecorded: (value, source, date, tier) =>
-    `Entrée du lieu de travail : la fiche d’accessibilité indique « ${value} » pour l’entrée sans marche. Source : ${source}. Date : ${date}. Niveau : ${tier}. Non vérifié par l’application.`,
+    `Entrée du lieu de travail\u00A0: la fiche d’accessibilité indique «\u202F${value}\u202F» pour l’entrée sans marche. Source\u00A0: ${source}. Date\u00A0: ${date}. Niveau\u00A0: ${tier}. Non vérifié par l’application.`,
   planCitation: (source, date) =>
-    `Source : ${source}. Calculé le ${date}. Le résultat est seulement répété. Ce n’est pas une affirmation que le trajet fonctionne.`,
-  planRouteFound: "Résultat du planificateur : un itinéraire a été signalé.",
-  planNoRoute: "Résultat du planificateur : aucun itinéraire n’a été signalé.",
-  planDuration: (minutes) => `Résultat du planificateur : ${minutes} minutes signalées.`,
-  planStepFree: (value) => `Résultat du planificateur : parcours sans marche signalé comme « ${value} ».`,
-  planWinterYes: "Résultat du planificateur : les conditions hivernales ont été prises en compte.",
-  planWinterNo: "Résultat du planificateur : les conditions hivernales n’ont pas été prises en compte.",
+    `Source\u00A0: ${source}. Calculé le ${date}. Le résultat est seulement répété. Ce n’est pas une affirmation que le trajet fonctionne.`,
+  planRouteFound: "Résultat du planificateur\u00A0: un itinéraire a été signalé.",
+  planNoRoute: "Résultat du planificateur\u00A0: aucun itinéraire n’a été signalé.",
+  planDuration: (minutes) => `Résultat du planificateur\u00A0: ${minutes} minutes signalées.`,
+  planStepFree: (value) => `Résultat du planificateur\u00A0: parcours sans marche signalé comme «\u202F${value}\u202F».`,
+  planWinterYes: "Résultat du planificateur\u00A0: les conditions hivernales ont été prises en compte.",
+  planWinterNo: "Résultat du planificateur\u00A0: les conditions hivernales n’ont pas été prises en compte.",
 
   referralHeading: "Préparer un résumé à transmettre vous-même",
   referralIntro: "Vous pouvez préparer un résumé pour le programme d’emploi d’un organisme partenaire. Il est créé sur cet appareil et rien n’est envoyé. Vous choisissez son contenu et vous le transmettez vous-même si vous le souhaitez.",

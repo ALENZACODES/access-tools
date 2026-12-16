@@ -47,7 +47,7 @@ export const BATCH_THREE_COPY = {
   "size.large": { en: "large", fr: "grand" },
   "tally.prompt": {
     en: "{round} The row, in order: {row}. How many times does this shape appear: {shape}?",
-    fr: "{round} La rangée, dans l'ordre : {row}. Combien de fois cette forme paraît-elle : {shape}?",
+    fr: "{round} La rangée, dans l'ordre\u00A0: {row}. Combien de fois cette forme paraît-elle\u00A0: {shape}\u202F?",
   },
   "tally.detail": {
     en: "The row stays on the screen while you count. Take as long as you like.",
@@ -80,7 +80,7 @@ export const BATCH_THREE_COPY = {
   "compass.then": { en: ", then ", fr: ", puis " },
   "compass.prompt": {
     en: "{round} Made-up grid, not a real place. From the start, go {moves}. Where are you, counted from the start?",
-    fr: "{round} Grille inventée, pas un lieu réel. Du départ, allez ainsi : {moves}. Où êtes-vous, à partir du départ?",
+    fr: "{round} Grille inventée, pas un lieu réel. Du départ, allez ainsi\u00A0: {moves}. Où êtes-vous, à partir du départ\u202F?",
   },
   "compass.detail": {
     en: "Each number is a count of steps. The moves stay written while you choose.",
@@ -98,7 +98,7 @@ export const BATCH_THREE_COPY = {
   "grid.row": { en: "Row {n}: {cells}.", fr: "Rangée {n} : {cells}." },
   "grid.prompt": {
     en: "{round} Each row keeps one shape. Each column keeps one size. {rows} What goes in the gap?",
-    fr: "{round} Chaque rangée garde une forme. Chaque colonne garde une taille. {rows} Qu'est-ce qui va dans le trou?",
+    fr: "{round} Chaque rangée garde une forme. Chaque colonne garde une taille. {rows} Qu'est-ce qui va dans le trou\u202F?",
   },
   "grid.detail": {
     en: "The three rows are read left to right. The grid stays on the screen while you choose.",
@@ -126,7 +126,7 @@ export const BATCH_THREE_COPY = {
   "word.bicycle": { en: "bicycle", fr: "vélo" },
   "group.prompt": {
     en: "{round} The word is: {word}. Which group does it belong to?",
-    fr: "{round} Le mot est : {word}. À quel groupe appartient-il?",
+    fr: "{round} Le mot est\u00A0: {word}. À quel groupe appartient-il\u202F?",
   },
   "group.detail": {
     en: "Three groups are listed. One of them fits the word.",
@@ -135,7 +135,7 @@ export const BATCH_THREE_COPY = {
   "clock.time": { en: "{hour}:{minute}", fr: "{hour} h {minute}" },
   "clock.prompt": {
     en: "{round} A twelve-hour clock shows {time}. What will it show {n} minutes later?",
-    fr: "{round} Une horloge de douze heures indique {time}. Qu'indiquera-t-elle {n} minutes plus tard?",
+    fr: "{round} Une horloge de douze heures indique {time}. Qu'indiquera-t-elle {n} minutes plus tard\u202F?",
   },
   "clock.detail": {
     en: "After 12 comes 1. This clock is part of the question. No clock is timing you.",
