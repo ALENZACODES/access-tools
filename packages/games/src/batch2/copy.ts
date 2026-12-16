@@ -75,7 +75,7 @@ export const BATCH_COPY = {
   "odd.item": { en: "Item {n}: {description}", fr: "Élément {n} : {description}" },
   "odd.prompt": {
     en: "{round} Five items. Four are alike and one differs. Which one differs?",
-    fr: "{round} Cinq éléments. Quatre sont pareils et un diffère. Lequel diffère?",
+    fr: "{round} Cinq éléments. Quatre sont pareils et un diffère. Lequel diffère\u202F?",
   },
   "odd.detail": {
     en: "Each item is written out in words. Take as long as you like.",
@@ -115,7 +115,7 @@ export const BATCH_COPY = {
   "mirror.cue.opposite": { en: "opposite way", fr: "sens opposé" },
   "mirror.prompt": {
     en: "{round} Rule for this turn, as text: go the {cue}. The sign says: {sign}. Which way do you go?",
-    fr: "{round} Règle pour ce tour, en texte : aller dans le {cue}. Le panneau dit : {sign}. Dans quel sens allez-vous?",
+    fr: "{round} Règle pour ce tour, en texte\u00A0: aller dans le {cue}. Le panneau dit\u00A0: {sign}. Dans quel sens allez-vous\u202F?",
   },
   "mirror.detail": {
     en: "The rule stays written while you choose. It can change from turn to turn.",
@@ -129,8 +129,8 @@ export const BATCH_COPY = {
   "thing.kettle": { en: "the kettle", fr: "la bouilloire" },
   "thing.backpack": { en: "the backpack", fr: "le sac à dos" },
   "scale.heavier": { en: "On the scale, {a} is heavier than {b}.", fr: "Sur la balance, {a} pèse plus que {b}." },
-  "scale.ask.heaviest": { en: "Which one is the heaviest?", fr: "Lequel de ces objets est le plus lourd?" },
-  "scale.ask.lightest": { en: "Which one is the lightest?", fr: "Lequel de ces objets est le plus léger?" },
+  "scale.ask.heaviest": { en: "Which one is the heaviest?", fr: "Lequel de ces objets est le plus lourd\u202F?" },
+  "scale.ask.lightest": { en: "Which one is the lightest?", fr: "Lequel de ces objets est le plus léger\u202F?" },
   "scale.prompt": { en: "{round} {first} {second} {question}", fr: "{round} {first} {second} {question}" },
   "scale.detail": {
     en: "The weights are made up for this puzzle. Both statements stay on screen.",
@@ -181,7 +181,7 @@ export const BATCH_COPY = {
   "gap.5.a": { en: "snowman", fr: "bonhomme de neige" },
   "gap.5.b": { en: "sunrise", fr: "lever de soleil" },
   "gap.5.c": { en: "whisper", fr: "murmure" },
-  "mix.prompt": { en: "{round} Mixed letters: {letters}. Which word do they spell?", fr: "{round} Lettres mêlées : {letters}. Quel mot forment-elles?" },
+  "mix.prompt": { en: "{round} Mixed letters: {letters}. Which word do they spell?", fr: "{round} Lettres mêlées\u00A0: {letters}. Quel mot forment-elles\u202F?" },
   "mix.detail": {
     en: "Every letter is used exactly once. Choose a word. No typing.",
     fr: "Chaque lettre sert exactement une fois. Choisissez un mot. Aucune saisie.",
@@ -213,7 +213,7 @@ export const BATCH_COPY = {
   },
   "steps.prompt": {
     en: "{round} The numbers change by the same step each time: {terms}. Which number comes next?",
-    fr: "{round} Les nombres changent du même pas chaque fois : {terms}. Quel nombre suit?",
+    fr: "{round} Les nombres changent du même pas chaque fois\u00A0: {terms}. Quel nombre suit\u202F?",
   },
   "steps.detail": {
     en: "The step can go up or down. No clock.",
