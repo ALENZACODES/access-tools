@@ -96,7 +96,7 @@ test("[R28-03] equipment profile saves, reloads, and deletes after confirmation"
   await page.evaluate(() => window.localStorage.clear());
   await page.reload();
   await page.getByRole("button", { name: "Finders", exact: true }).click();
-  await page.getByLabel("Chair type").selectOption({ label: "Power wheelchair" });
+  await page.getByLabel("Chair type").selectOption({ label: "Power chair" });
   await page.getByRole("button", { name: "Save profile" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Profile saved on this device." })).toBeVisible();
   await page.reload();
