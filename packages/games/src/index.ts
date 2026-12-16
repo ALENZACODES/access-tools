@@ -13,7 +13,7 @@ export {
   solutionIds,
   viewSession,
 } from "./engine.js";
-export { buildDailySet, filterGames, searchGames, streakFromDates, streakFromRounds, surpriseGame } from "./hub.js";
+export { buildDailySet, dailyStride, filterGames, searchGames, streakFromDates, streakFromRounds, surpriseGame } from "./hub.js";
 export {
   GAMES_DATABASE_NAME,
   defaultSettings,
@@ -47,6 +47,8 @@ export { BATCH_TWO_CATALOG } from "./batch2/index.js";
 export type { BatchTwoFamily, BatchTwoGameId, BatchTwoState } from "./batch2/index.js";
 export { BATCH_THREE_CATALOG } from "./batch3/index.js";
 export type { BatchThreeFamily, BatchThreeGameId, BatchThreeState } from "./batch3/index.js";
+export { BATCH_FOUR_CATALOG } from "./batch4/index.js";
+export type { BatchFourFamily, BatchFourGameId, BatchFourState } from "./batch4/index.js";
 export {
   DWELL_DEFAULT_MS,
   DWELL_MAX_MS,

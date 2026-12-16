@@ -22,7 +22,7 @@ describe("games shell adapter", () => {
   it("lists every game in the library by default, the ten scope-lock games first, with no clinical claim and no flashing", async () => {
     const result = await gamesShellModule.list();
     expect(result).toMatchObject({ moduleId: "games", availability: "ready", asOf: null, liveStatus: "unavailable" });
-    expect(result.items).toHaveLength(25);
+    expect(result.items).toHaveLength(32);
     expect(result.items).toHaveLength(GAME_LIBRARY.length);
     expect(result.items.slice(0, 10).map((item) => item.title).sort()).toEqual([...SCOPE_LOCK].sort());
     for (const item of result.items) {

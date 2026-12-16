@@ -16,6 +16,15 @@ import {
   solveBatchThree,
   startBatchThree,
 } from "./batch3/index.js";
+import {
+  BATCH_FOUR_FAMILY_LABEL,
+  applyBatchFour,
+  batchFourMetaById,
+  describeBatchFour,
+  isBatchFourGame,
+  solveBatchFour,
+  startBatchFour,
+} from "./batch4/index.js";
 import { PRACTICE_DONE, ROUND_DONE } from "./boundaries.js";
 import { gameCopy, gamePhrase, type GameCopyKey } from "./i18n.js";
 import { mulberry32, shuffle } from "./rng.js";
@@ -46,6 +55,7 @@ export const TASK_FAMILY_LABEL: Record<TaskFamily, Record<Language, string>> = {
   running_inventory: pair("family.running_inventory"),
   ...BATCH_TWO_FAMILY_LABEL,
   ...BATCH_THREE_FAMILY_LABEL,
+  ...BATCH_FOUR_FAMILY_LABEL,
 };
 
 function meta(
@@ -142,7 +152,7 @@ const GOAL = 8;
 const BUDGET = 6;
 
 export function metaById(id: string): GameMeta {
-  const found = CATALOG.find((game) => game.id === id) ?? batchTwoMeta(id) ?? batchThreeMetaById(id);
+  const found = CATALOG.find((game) => game.id === id) ?? batchTwoMeta(id) ?? batchThreeMetaById(id) ?? batchFourMetaById(id);
   if (!found) throw new Error(`Unknown game ${id}`);
   return found;
 }
@@ -189,6 +199,7 @@ function initialData(id: string, seed: number): GameData {
     default:
       if (isBatchTwoGame(id)) return { kind: "batch-two", state: startBatchTwo(id, seed) };
       if (isBatchThreeGame(id)) return { kind: "batch-three", state: startBatchThree(id, seed) };
+      if (isBatchFourGame(id)) return { kind: "batch-four", state: startBatchFour(id, seed) };
       throw new Error(`Unknown game ${id}`);
   }
 }
@@ -274,6 +285,8 @@ export function solutionIds(session: GameSession): string[] {
       return solveBatchTwo(data.state);
     case "batch-three":
       return solveBatchThree(data.state);
+    case "batch-four":
+      return solveBatchFour(data.state);
     default:
       return [];
   }
@@ -330,6 +343,8 @@ function apply(session: GameSession, choiceId: string): GameSession {
       return applyBatchTwo(session, data.state, choiceId);
     case "batch-three":
       return applyBatchThree(session, data.state, choiceId);
+    case "batch-four":
+      return applyBatchFour(session, data.state, choiceId);
     default:
       return session;
   }
@@ -489,6 +504,8 @@ function describe(session: GameSession): { prompt: string; detail: string; choic
       return describeBatchTwo(data.state, language);
     case "batch-three":
       return describeBatchThree(data.state, language);
+    case "batch-four":
+      return describeBatchFour(data.state, language);
     default:
       return { prompt: "", detail: "", choices: [] };
   }
