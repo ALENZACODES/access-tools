@@ -3,13 +3,24 @@ import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import axe from "axe-core";
 import { useState } from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { fixturePack, FIXTURE_DAY, placeById } from "../fixtures.js";
 import { EQUIPMENT_PROFILE_KEY, readProfile, type EquipmentProfile } from "../profile.js";
 import type { Lang } from "../types.js";
 import { a11yCss } from "./a11yCss.js";
 import { EquipmentProfileForm } from "./EquipmentProfileForm.js";
 import { PlacePage } from "./PlacePage.js";
+
+/**
+ * jsdom has no canvas: getContext logs a "not implemented" error with a stack
+ * trace and returns undefined. axe asks for a canvas for every text node, to
+ * check icon fonts, and works without one. Returning no context here gives axe
+ * the same answer without building and printing those errors, which made the
+ * scans slow. Every axe rule still runs.
+ */
+beforeAll(() => {
+  HTMLCanvasElement.prototype.getContext = (() => null) as HTMLCanvasElement["getContext"];
+});
 
 function memoryStorage(): Storage {
   const values = new Map<string, string>();
@@ -129,6 +140,8 @@ describe("equipment profile form", () => {
     expect(screen.queryByText("Profile saved on this device.")).not.toBeInTheDocument();
   });
 
+  // Two full scans of the form and the place page beside it, one per test, so each scan
+  // has the whole test time limit to itself. Same rules and same page as before.
   it("has no axe violations in English", async () => {
     const storage = memoryStorage();
     document.documentElement.lang = "en";
@@ -136,6 +149,13 @@ describe("equipment profile form", () => {
     const view = render(<Harness storage={storage} />);
     const results = await axe.run(view.container, { rules: { region: { enabled: false } } });
     expect(results.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
+  });
+
+  it("has no axe violations in English while asking to confirm a deletion", async () => {
+    const storage = memoryStorage();
+    document.documentElement.lang = "en";
+    document.title = "the App";
+    const view = render(<Harness storage={storage} />);
     await userEvent.setup().click(screen.getByRole("button", { name: "Delete my profile" }));
     const confirming = await axe.run(view.container, { rules: { region: { enabled: false } } });
     expect(confirming.violations.map((violation) => `${violation.id}: ${violation.help}`)).toEqual([]);
