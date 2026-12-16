@@ -113,14 +113,20 @@ test("Day 14: the five Day 14 games play by keyboard with visible focus, and Pai
   }
 });
 
-test("Day 15: all twenty-five games play by tap with the network turned off", async ({ page, context }) => {
+const HALVES = [GAME_LIBRARY.slice(0, 16), GAME_LIBRARY.slice(16)] as const;
+
+test("Day 15: the two halves below hold every game once", () => {
+  expect(GAME_LIBRARY).toHaveLength(32);
+  expect([...HALVES[0], ...HALVES[1]].map((game) => game.id)).toEqual(GAME_LIBRARY.map((game) => game.id));
+});
+
+for (const [part, games] of HALVES.entries()) test(`Day 15: the games in half ${part + 1} play by tap with the network turned off`, async ({ page, context }) => {
   test.setTimeout(180_000);
-  expect(GAME_LIBRARY).toHaveLength(25);
   await openGames(page);
   await context.setOffline(true);
   const requests: string[] = [];
   page.on("request", (request) => requests.push(request.url()));
-  for (const game of GAME_LIBRARY) {
+  for (const game of games) {
     await page.getByRole("button", { name: `Play ${game.name}`, exact: true }).click();
     let session = createSession(game.id, { seed: 4, pace: "relaxed", language: "en", timerEnabled: false });
     for (let guard = 0; guard < 80 && !session.done; guard += 1) {

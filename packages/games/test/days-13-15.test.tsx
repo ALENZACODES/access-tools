@@ -5,9 +5,11 @@ import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BATCH_COPY } from "../src/batch2/copy.js";
 import { BATCH_THREE_COPY } from "../src/batch3/copy.js";
+import { BATCH_FOUR_COPY } from "../src/batch4/copy.js";
 import { GAME_COPY } from "../src/i18n.js";
 import {
   BATCH_THREE_CATALOG,
+  BATCH_FOUR_CATALOG,
   BATCH_TWO_CATALOG,
   CATALOG,
   GAMES_BOUNDARY,
@@ -17,6 +19,7 @@ import {
   OPTIONAL_TIMER_GAME_ID,
   allGamesCopy,
   buildDailySet,
+  dailyStride,
   choose,
   createSession,
   defaultSettings,
@@ -102,10 +105,10 @@ afterEach(() => {
 });
 
 describe("Day 13: games hub", () => {
-  it("lists all twenty-five games, the ten scope-lock names first, each with a one-line description, a timing note, and an input note", () => {
+  it("lists all thirty-two games, the ten scope-lock names first, each with a one-line description, a timing note, and an input note", () => {
     render(<Harness rounds={[]} />);
     const cards = screen.getAllByRole("listitem").filter((item) => within(item).queryByRole("button", { name: /^Play / }));
-    expect(GAME_LIBRARY).toHaveLength(25);
+    expect(GAME_LIBRARY).toHaveLength(32);
     expect(cards).toHaveLength(GAME_LIBRARY.length);
     expect(GAME_LIBRARY.slice(0, CATALOG.length)).toEqual([...CATALOG]);
     expect(CATALOG).toHaveLength(10);
@@ -158,10 +161,13 @@ describe("Day 13: games hub", () => {
     expect(JSON.stringify(GAME_LIBRARY).toLowerCase()).not.toContain("lumosity");
   });
 
-  it("scans the second and third batches' strings and dwell select as well as the first ten games", () => {
+  it("scans the second, third and fourth batches' strings and dwell select as well as the first ten games", () => {
     const scanned = Object.keys(allGamesCopy());
-    expect(scanned).toHaveLength(Object.keys(GAME_COPY).length + Object.keys(BATCH_COPY).length + Object.keys(BATCH_THREE_COPY).length);
+    expect(scanned).toHaveLength(
+      Object.keys(GAME_COPY).length + Object.keys(BATCH_COPY).length + Object.keys(BATCH_THREE_COPY).length + Object.keys(BATCH_FOUR_COPY).length,
+    );
     for (const key of Object.keys(BATCH_THREE_COPY)) expect(scanned).toContain(`batch-three/${key}`);
+    for (const key of Object.keys(BATCH_FOUR_COPY)) expect(scanned).toContain(`batch-four/${key}`);
     for (const key of Object.keys(GAME_COPY)) expect(scanned).toContain(`first-ten/${key}`);
     for (const key of Object.keys(BATCH_COPY)) expect(scanned).toContain(`batch-two/${key}`);
     for (const game of BATCH_TWO_CATALOG) {
@@ -172,7 +178,11 @@ describe("Day 13: games hub", () => {
       expect(scanned, game.id).toContain(`batch-three/summary.${game.id}`);
       expect(scanned, game.id).toContain(`batch-three/name.${game.id}`);
     }
-    expect(CATALOG.length + BATCH_TWO_CATALOG.length + BATCH_THREE_CATALOG.length).toBe(GAME_LIBRARY.length);
+    for (const game of BATCH_FOUR_CATALOG) {
+      expect(scanned, game.id).toContain(`batch-four/summary.${game.id}`);
+      expect(scanned, game.id).toContain(`batch-four/name.${game.id}`);
+    }
+    expect(CATALOG.length + BATCH_TWO_CATALOG.length + BATCH_THREE_CATALOG.length + BATCH_FOUR_CATALOG.length).toBe(GAME_LIBRARY.length);
     expect(healthClaimHits({ "batch-two/x": { en: "Sharpen your focus.", fr: "Jeu." } }).map((hit) => hit.rule)).toEqual(["improves"]);
   });
 
@@ -399,23 +409,35 @@ describe("Day 15: Number Compare, Focus Flankers, Switch Rules, Shape Assembly, 
     expect(viewSession(session).detail).toMatch(/Rotate is a button, not a drag/);
   });
 
-  it("draws the daily set from all twenty-five games: twenty-four across eight dates, the last on the ninth", () => {
-    const dates = Array.from({ length: 8 }, (_, offset) => new Date(Date.UTC(2026, 10, 13 + offset)).toISOString().slice(0, 10));
-    const eight = dates.map((date) => buildDailySet(date).map((game) => game.id));
-    for (const set of eight) expect(new Set(set).size).toBe(3);
-    const seen = new Set(eight.flat());
-    expect(seen.size).toBe(24);
+  it("draws the daily set from every game: three new games a date until the last date reaches the rest", () => {
+    const size = GAME_LIBRARY.length;
+    expect(size).toBe(32);
+    expect(dailyStride(size)).toBe(3);
+    // With a stride of three, each date shows three games the earlier dates did not, until the last one.
+    const whole = Math.floor(size / 3);
+    const dates = Array.from({ length: whole + 1 }, (_, offset) => new Date(Date.UTC(2026, 10, 13 + offset)).toISOString().slice(0, 10));
+    const sets = dates.map((date) => buildDailySet(date).map((game) => game.id));
+    for (const set of sets) expect(new Set(set).size).toBe(3);
+    const seen = new Set(sets.slice(0, whole).flat());
+    expect(seen.size).toBe(3 * whole);
     for (const id of seen) expect(GAME_LIBRARY.map((game) => game.id)).toContain(id);
-    const ninth = buildDailySet("2026-11-21").map((game) => game.id);
-    const all = new Set([...seen, ...ninth]);
-    expect(all.size).toBe(GAME_LIBRARY.length);
-    expect(all.size).toBe(25);
+    const all = new Set([...seen, ...(sets[whole] ?? [])]);
+    expect(all.size).toBe(size);
     const laterIds = GAME_LIBRARY.slice(CATALOG.length).map((game) => game.id);
-    expect(laterIds).toHaveLength(15);
+    expect(laterIds).toHaveLength(22);
     expect(laterIds.filter((id) => all.has(id))).toEqual(laterIds);
   });
 
-  it("gives every game the same share of days over any twenty-five dates in a row", () => {
+  it("moves to a stride with no common factor when the library size is a multiple of three", () => {
+    expect(dailyStride(25)).toBe(3);
+    expect(dailyStride(32)).toBe(3);
+    expect(dailyStride(33)).toBe(4);
+    expect(dailyStride(36)).toBe(5);
+    expect(dailyStride(48)).toBe(5);
+    expect(dailyStride(50)).toBe(3);
+  });
+
+  it("gives every game the same share of days over any run of dates as long as the library", () => {
     for (const first of [13, 20, 41]) {
       const counts = new Map<string, number>();
       for (let offset = 0; offset < GAME_LIBRARY.length; offset += 1) {
@@ -423,31 +445,37 @@ describe("Day 15: Number Compare, Focus Flankers, Switch Rules, Shape Assembly, 
         for (const game of buildDailySet(date)) counts.set(game.id, (counts.get(game.id) ?? 0) + 1);
       }
       expect([...counts.keys()].sort()).toEqual(GAME_LIBRARY.map((game) => game.id).sort());
-      expect([...counts.values()]).toEqual(Array.from({ length: 25 }, () => 3));
+      expect([...counts.values()]).toEqual(Array.from({ length: GAME_LIBRARY.length }, () => 3));
     }
     expect(() => buildDailySet("not-a-date")).toThrow(/YYYY-MM-DD/);
   });
 
-  // Twenty-five full rounds are played on screen in one test, so it has its own time limit.
-  it("makes no network call while all twenty-five games are played", async () => {
-    const fetchSpy = vi.fn(() => Promise.reject(new Error("network disabled")));
-    vi.stubGlobal("fetch", fetchSpy);
-    try {
-      expect(GAME_LIBRARY).toHaveLength(25);
-      for (const game of GAME_LIBRARY) {
-        const view = render(<Harness rounds={[]} />);
-        fireEvent.click(screen.getByRole("button", { name: `Play ${game.name}` }));
-        const finished = await playOnScreen(game.id, async (label) => {
-          fireEvent.click(screen.getByRole("button", { name: label }));
-        });
-        expect(finished.done, game.id).toBe(true);
-        view.unmount();
+  // Every game is played on screen, in two halves, each with its own time limit.
+  const halves = [GAME_LIBRARY.slice(0, 16), GAME_LIBRARY.slice(16)] as const;
+  it("splits the library into two halves that hold every game once", () => {
+    expect(GAME_LIBRARY).toHaveLength(32);
+    expect([...halves[0], ...halves[1]].map((game) => game.id)).toEqual(GAME_LIBRARY.map((game) => game.id));
+  });
+  for (const [part, games] of halves.entries()) {
+    it(`makes no network call while the games in half ${part + 1} are played`, async () => {
+      const fetchSpy = vi.fn(() => Promise.reject(new Error("network disabled")));
+      vi.stubGlobal("fetch", fetchSpy);
+      try {
+        for (const game of games) {
+          const view = render(<Harness rounds={[]} />);
+          fireEvent.click(screen.getByRole("button", { name: `Play ${game.name}` }));
+          const finished = await playOnScreen(game.id, async (label) => {
+            fireEvent.click(screen.getByRole("button", { name: label }));
+          });
+          expect(finished.done, game.id).toBe(true);
+          view.unmount();
+        }
+        expect(fetchSpy).not.toHaveBeenCalled();
+      } finally {
+        vi.unstubAllGlobals();
       }
-      expect(fetchSpy).not.toHaveBeenCalled();
-    } finally {
-      vi.unstubAllGlobals();
-    }
-  }, 60_000);
+    }, 60_000);
+  }
 });
 
 describe("French game screens", () => {

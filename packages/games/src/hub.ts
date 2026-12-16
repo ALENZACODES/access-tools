@@ -24,26 +24,31 @@ export function surpriseGame(favourites: readonly string[], seed: number): GameM
 }
 
 /**
- * Each date starts three places after the previous one. Three shares no factor
- * with a library of twenty-five, so the rotation reaches every game. A library
- * whose size is a multiple of three would need another stride; the tests check
- * that every game gets the same share.
+ * Each date starts a few places after the previous one: three places, or the
+ * next number up that shares no factor with the library size. A stride with no
+ * common factor reaches every game, and every game gets the same share of
+ * dates. Three works for 25 and 32 games; a library whose size is a multiple
+ * of three moves to the next stride instead of skipping games.
  */
-const DAILY_STRIDE = 3;
+export function dailyStride(size: number): number {
+  const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+  let stride = 3;
+  while (size > 1 && gcd(stride, size) !== 1) stride += 1;
+  return stride;
+}
 
 /**
  * Daily set of three games from the whole library. The UTC day number picks
- * the first game, three places on from the day before, and the next two follow
- * in library order, wrapping at the end. The same date always returns the same
- * three. With twenty-five games, eight dates in a row show twenty-four
- * different games and a ninth date reaches the last one, and any twenty-five
- * dates in a row show every game exactly three times.
+ * the first game, `dailyStride` places on from the day before, and the next
+ * two follow in library order, wrapping at the end. The same date always
+ * returns the same three. With a stride of three and N games, any N dates in a
+ * row show every game exactly three times.
  */
 export function buildDailySet(date: string): GameMeta[] {
   const day = Math.floor(Date.parse(`${date}T00:00:00Z`) / 86_400_000);
   if (!Number.isFinite(day)) throw new Error(`Daily set needs a date as YYYY-MM-DD, not "${date}"`);
   const size = CATALOG.length;
-  const start = (((day * DAILY_STRIDE) % size) + size) % size;
+  const start = (((day * dailyStride(size)) % size) + size) % size;
   return [0, 1, 2].map((offset) => {
     const game = CATALOG[(start + offset) % size];
     if (!game) throw new Error("Daily set is missing a game");
