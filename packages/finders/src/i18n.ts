@@ -12,14 +12,14 @@ export const FINDER_COPY = {
   "finder.hidden-records": { en: "Hidden records", fr: "Fiches cachées" },
   "finder.washroom.heading": {
     en: "Washrooms, change tables, and hoists",
-    fr: "Toilettes, tables à langer pour adultes et lève-personnes",
+    fr: "Toilettes, tables à langer et lève-personnes",
   },
   "finder.washroom.empty": {
     en: "No record is shown. A gap in this pack is not proof that no place exists. Change or clear a filter, or show hidden records to see why each one was left out.",
     fr: "Aucune fiche affichée. Une lacune dans ce paquet ne prouve pas qu'aucun lieu n'existe. Changez ou retirez un filtre, ou affichez les fiches cachées pour voir pourquoi chacune a été écartée.",
   },
   "finder.transfer": { en: "Transfer", fr: "Transfert" },
-  "finder.change-table": { en: "Change table", fr: "Table à langer pour adultes" },
+  "finder.change-table": { en: "Change table", fr: "Table à langer" },
   "finder.hoist": { en: "Hoist", fr: "Lève-personne" },
   "finder.parking.heading": { en: "Accessible parking", fr: "Stationnement accessible" },
   "finder.parking.note": {

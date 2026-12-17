@@ -125,7 +125,7 @@ Not imported on 2026-11-16:
 - **Breakdown:** wheelchair=*: 46,835; wheelchair values: {'yes': 39566, 'no': 4931, 'limited': 2157, 'designated': 148, '2': 8, 'bad': 8, '3': 5, 'ramp': 3}; toilets:wheelchair=*: 1,346; amenity=toilets: 4,086; entrance=*: 17,649; kerb=*: 63,530; kerb values: {'lowered': 48141, 'flush': 9831, 'raised': 4117, 'yes': 1190, 'no': 156, 'rolled': 83, 'regular': 4, 'height=*': 3}; tactile_paving=*: 101,546; parking_space=disabled: 11,516; capacity:disabled=*: 3,511; highway=elevator: 517; step_count=*: 2,046; ramp:wheelchair=*: 137; automatic_door=*: 57
 - **Accessibility fields:** wheelchair, toilets:wheelchair, entrance, kerb, tactile_paving, step_count, ramp:wheelchair, parking_space=disabled, capacity:disabled, highway=elevator, automatic_door
 - **Place schema mapping:** source → Provenance.sourceName = "OpenStreetMap contributors (Geofabrik Ontario extract): OpenStreetMap Ontario: objects with accessibility tags"; sourceId = "osm-ontario-a11y-tags" plus the upstream feature id; sourceUrl = dataset URL; licence → Provenance.licence = "Open Database License 1.0"; retrievedOn → Provenance.retrievedAt = run date (YYYY-MM-DD); sourceDate = upstream last-modified date, or UNKNOWN-dated run date with a note if the source gives none; tier → Provenance.tier = 0, prototypeLabel = SEEDED-OPEN-DATA, verifierType = open-data-import. Never 2, 3 or 4 from an import.
-- **Already covered by:** access-maps #1 (cursor/ontario-open-data-pipeline-986f) already imports OSM Ontario venues, washrooms and paths. No new lane.
+- **Already covered by:** access-maps #1 already imports OSM Ontario venues, washrooms and paths. No new lane.
 - **Import plan:** Covered by access-maps #1. Do not re-import in access-tools. Values other than yes/no/limited/designated (for example wheelchair=2, bad, ramp) stay UNKNOWN and are listed as unmapped.
 
 ### OpenStreetMap Ontario: base places and pedestrian network (accessibility UNKNOWN unless tagged)
@@ -377,7 +377,7 @@ Not imported on 2026-11-16:
 - **Breakdown:** AUDIBLEPEDSIGNAL=1: 1,407; AUDIBLEPEDSIGNAL=-1: 26; AUDIBLEPEDSIGNAL=null: 1,130
 - **Accessibility fields:** AUDIBLEPEDSIGNAL (1 = APS present per city; -1 and null stay UNKNOWN), APS_OPERATION, PEDWALKSPEED, ACTIVATIONDATE
 - **Place schema mapping:** source → Provenance.sourceName = "City of Toronto: Traffic signals with accessible pedestrian signal (APS) flag"; sourceId = "toronto-traffic-signals-aps" plus the upstream feature id; sourceUrl = dataset URL; licence → Provenance.licence = "Open Government Licence – Toronto"; retrievedOn → Provenance.retrievedAt = run date (YYYY-MM-DD); sourceDate = upstream last-modified date, or UNKNOWN-dated run date with a note if the source gives none; tier → Provenance.tier = 0, prototypeLabel = SEEDED-OPEN-DATA, verifierType = open-data-import. Never 2, 3 or 4 from an import.
-- **Import status (2026-11-16):** Imported on 2026-11-16 as access-maps source toronto-traffic-signals: 2,563 venue records, tier 0. AUDIBLEPEDSIGNAL 1 is stored as speech_output yes (1,407); blank and -1 stay UNKNOWN (1,156). access-maps pull request #48 (branch claude/real-data-imports).
+- **Import status (2026-11-16):** Imported on 2026-11-16 as access-maps source toronto-traffic-signals: 2,563 venue records, tier 0. AUDIBLEPEDSIGNAL 1 is stored as speech_output yes (1,407); blank and -1 stay UNKNOWN (1,156). access-maps pull request #48.
 - **Import plan:** Lane H2: page the CKAN datastore_search API (limit 1000/page) or stream the 4326 GeoJSON; map listed fields only; everything else UNKNOWN.
 
 ### Pedestrian crossovers
@@ -407,7 +407,7 @@ Not imported on 2026-11-16:
 - **Count:** 1,801 records (counted, 2026-11-15). Method: CKAN datastore_search total
 - **Accessibility fields:** AMENITIES text only. Do not parse words like 'accessible' into a wheelchair fact; keep raw text, fact UNKNOWN.
 - **Place schema mapping:** source → Provenance.sourceName = "City of Toronto: Parks and recreation facilities"; sourceId = "toronto-parks-rec-facilities" plus the upstream feature id; sourceUrl = dataset URL; licence → Provenance.licence = "Open Government Licence – Toronto"; retrievedOn → Provenance.retrievedAt = run date (YYYY-MM-DD); sourceDate = upstream last-modified date, or UNKNOWN-dated run date with a note if the source gives none; tier → Provenance.tier = 0, prototypeLabel = SEEDED-OPEN-DATA, verifierType = open-data-import. Never 2, 3 or 4 from an import.
-- **Import status (2026-11-16):** Imported on 2026-11-16 as access-maps source toronto-parks-recreation-facilities: 1,801 venue records, tier 0, every accessibility field UNKNOWN. access-maps pull request #48 (branch claude/real-data-imports).
+- **Import status (2026-11-16):** Imported on 2026-11-16 as access-maps source toronto-parks-recreation-facilities: 1,801 venue records, tier 0, every accessibility field UNKNOWN. access-maps pull request #48.
 - **Import plan:** Lane H2: page the CKAN datastore_search API (limit 1000/page) or stream the 4326 GeoJSON; map listed fields only; everything else UNKNOWN.
 
 ### Off-street surface lots: accessible stalls
@@ -417,7 +417,7 @@ Not imported on 2026-11-16:
 - **Count:** 669 records (counted, 2026-11-15). Method: CKAN datastore_search total
 - **Accessibility fields:** AODA_TYPE (stall type per city)
 - **Place schema mapping:** source → Provenance.sourceName = "City of Toronto: Off-street surface lots: accessible stalls"; sourceId = "toronto-accessible-stalls" plus the upstream feature id; sourceUrl = dataset URL; licence → Provenance.licence = "Open Government Licence – Toronto"; retrievedOn → Provenance.retrievedAt = run date (YYYY-MM-DD); sourceDate = upstream last-modified date, or UNKNOWN-dated run date with a note if the source gives none; tier → Provenance.tier = 0, prototypeLabel = SEEDED-OPEN-DATA, verifierType = open-data-import. Never 2, 3 or 4 from an import.
-- **Import status (2026-11-16):** Imported on 2026-11-16 as access-maps source toronto-accessible-parking-stalls: 669 venue records, tier 0, AODA_TYPE stored as published. access-maps pull request #48 (branch claude/real-data-imports).
+- **Import status (2026-11-16):** Imported on 2026-11-16 as access-maps source toronto-accessible-parking-stalls: 669 venue records, tier 0, AODA_TYPE stored as published. access-maps pull request #48.
 - **Import plan:** Lane H5: page the CKAN datastore_search API (limit 1000/page) or stream the 4326 GeoJSON; map listed fields only; everything else UNKNOWN.
 
 ### Pedestrian network (sidewalk and crosswalk segments)
@@ -427,7 +427,7 @@ Not imported on 2026-11-16:
 - **Count:** 87,105 records (counted, 2026-11-15). Method: CKAN datastore_search total
 - **Accessibility fields:** SIDEWALK_CODE, SIDEWALK_DESCRIPTION, CROSSWALK, CROSSWALK_TYPE, PX
 - **Place schema mapping:** source → Provenance.sourceName = "City of Toronto: Pedestrian network (sidewalk and crosswalk segments)"; sourceId = "toronto-pedestrian-network" plus the upstream feature id; sourceUrl = dataset URL; licence → Provenance.licence = "Open Government Licence – Toronto"; retrievedOn → Provenance.retrievedAt = run date (YYYY-MM-DD); sourceDate = upstream last-modified date, or UNKNOWN-dated run date with a note if the source gives none; tier → Provenance.tier = 0, prototypeLabel = SEEDED-OPEN-DATA, verifierType = open-data-import. Never 2, 3 or 4 from an import.
-- **Import status (2026-11-16):** Imported in part on 2026-11-16 as access-maps source toronto-pedestrian-network: 70,749 path records, tier 0. 16,356 segments published with no sidewalk, a partial sidewalk or no description on a road were left out. access-maps pull request #48 (branch claude/real-data-imports).
+- **Import status (2026-11-16):** Imported in part on 2026-11-16 as access-maps source toronto-pedestrian-network: 70,749 path records, tier 0. 16,356 segments published with no sidewalk, a partial sidewalk or no description on a road were left out. access-maps pull request #48.
 - **Import plan:** Lane H4: stream the 4326 GeoJSON (or page datastore), emit chunked NDJSON partitions ≤ 20 MB gzip as release assets; never commit full outputs.
 
 ### Topographic mapping: physical area of sidewalks
@@ -447,7 +447,7 @@ Not imported on 2026-11-16:
 - **Breakdown:** layers_total_with_access_field: 11,800; non_null_ACCESSIBLE_all_layers: 9,922; benches: 3,318; play_structures: 1,719; parks_and_greenspace: 1,378; dogs_in_parks: 1,092; pathway_links: 609; sports_fields: 526; basketball: 308; ball_diamonds: 281; outdoor_rinks: 270; splash_pads: 161
 - **Accessibility fields:** ACCESSIBLE (city's own value; mapped verbatim to yes/no only when the value is an explicit yes/no; anything else UNKNOWN), names in EN and FR
 - **Place schema mapping:** source → Provenance.sourceName = "City of Ottawa: Parks inventory layers with a bilingual ACCESSIBLE field (benches, play structures, sports fields, rinks, splash pads, parks and greenspace and more)"; sourceId = "ottawa-parks-inventory" plus the upstream feature id; sourceUrl = dataset URL; licence → Provenance.licence = "City of Ottawa Open Data Licence v2.0"; retrievedOn → Provenance.retrievedAt = run date (YYYY-MM-DD); sourceDate = upstream last-modified date, or UNKNOWN-dated run date with a note if the source gives none; tier → Provenance.tier = 0, prototypeLabel = SEEDED-OPEN-DATA, verifierType = open-data-import. Never 2, 3 or 4 from an import.
-- **Import status (2026-11-16):** Imported in part on 2026-11-16 as access-maps source ottawa-parks-inventory: 7,916 venue records from 20 point layers, tier 0, with the City ACCESSIBLE flag stored as published. Layers 5, 7, 8, 23 and 24 were not imported. access-maps pull request #48 (branch claude/real-data-imports).
+- **Import status (2026-11-16):** Imported in part on 2026-11-16 as access-maps source ottawa-parks-inventory: 7,916 venue records from 20 point layers, tier 0, with the City ACCESSIBLE flag stored as published. Layers 5, 7, 8, 23 and 24 were not imported. access-maps pull request #48.
 - **Import plan:** Lane H3: page each layer with resultOffset/resultRecordCount (2,000) and outSR=4326; keep EN and FR names; ACCESSIBLE stays raw and maps only exact yes/no values.
 
 ### Pedestrian network (Pedestrian Plan)
@@ -575,7 +575,7 @@ Not imported on 2026-11-16:
 - **Count:** 409 records (counted, 2026-11-15). Method: ArcGIS returnCountOnly (all 409 have a non-null ACCESSIBLE value)
 - **Accessibility fields:** ACCESSIBLE_PARKING_CAPACITY, ACCESSIBLE
 - **Place schema mapping:** source → Provenance.sourceName = "City of Ottawa: Parks inventory: parking (ACCESSIBLE_PARKING_CAPACITY)"; sourceId = "ottawa-parks-parking" plus the upstream feature id; sourceUrl = dataset URL; licence → Provenance.licence = "City of Ottawa Open Data Licence v2.0"; retrievedOn → Provenance.retrievedAt = run date (YYYY-MM-DD); sourceDate = upstream last-modified date, or UNKNOWN-dated run date with a note if the source gives none; tier → Provenance.tier = 0, prototypeLabel = SEEDED-OPEN-DATA, verifierType = open-data-import. Never 2, 3 or 4 from an import.
-- **Import status (2026-11-16):** Imported on 2026-11-16 as access-maps source ottawa-park-parking: 408 venue records, tier 0, ACCESSIBLE_PARKING_CAPACITY stored as capacity_disabled. One row has no usable coordinate. access-maps pull request #48 (branch claude/real-data-imports).
+- **Import status (2026-11-16):** Imported on 2026-11-16 as access-maps source ottawa-park-parking: 408 venue records, tier 0, ACCESSIBLE_PARKING_CAPACITY stored as capacity_disabled. One row has no usable coordinate. access-maps pull request #48.
 - **Import plan:** Lane H5.
 
 ### Hamilton, York Region, Vaughan, Durham hubs

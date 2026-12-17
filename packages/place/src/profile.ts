@@ -1,4 +1,5 @@
 import { copy } from "./i18n.js";
+import { compareMobilityProfile } from "./mobility.js";
 import { placeHasAdultChangeTable } from "./recommend.js";
 import type { Lang, PlaceRecord, Washroom, YesNo } from "./types.js";
 
@@ -110,8 +111,14 @@ export function doorClears(recordedMm: number | null, neededMm: number): boolean
 /** A missing measurement is not a match and is not treated as narrower. */
 export function judgeDoorWidth(recordedMm: number | null, neededMm: number | null): DoorWidthJudgement {
   if (neededMm === null) return "unused";
-  if (typeof recordedMm !== "number" || !Number.isFinite(recordedMm)) return "missing";
-  return recordedMm >= neededMm ? "clears" : "narrower";
+  if (typeof recordedMm === "number" && Number.isFinite(recordedMm) && recordedMm <= 0) return "narrower";
+  const verdict = compareMobilityProfile(
+    { chairWidth: neededMm },
+    { doorWidths: recordedMm === null ? [] : [recordedMm] },
+  ).doorWidth;
+  if (verdict === "yes") return "clears";
+  if (verdict === "no") return "narrower";
+  return "missing";
 }
 
 function doorSentences(recordedMm: number | null, neededMm: number | null, lang: Lang): { reason: string | null; note: string | null } {

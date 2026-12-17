@@ -22,8 +22,13 @@ export const CATALOG: FieldDef[] = [
   },
   {
     id: "adult_change_table", label: { en: "Adult change table", fr: "Table à langer pour adultes" }, kind: "boolean", values: bool,
-    needKey: "change_table", expiry: "annual",
+    needKey: "adult_change_table", expiry: "annual",
     observed: { en: "Seen in the washroom on the visit.", fr: "Aperçue dans la salle de toilette lors de la visite." },
+  },
+  {
+    id: "changing_table", label: { en: "Changing table", fr: "Table à langer" }, kind: "boolean", values: bool,
+    needKey: "changing_table", expiry: "annual",
+    observed: { en: "A changing table seen in the washroom on the visit.", fr: "Une table à langer aperçue dans la salle de toilette lors de la visite." },
   },
   {
     id: "hoist", label: { en: "Hoist", fr: "Lève-personne" }, kind: "enum",

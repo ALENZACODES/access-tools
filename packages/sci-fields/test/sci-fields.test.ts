@@ -120,6 +120,18 @@ describe("catalog hygiene", () => {
   it("uses the adult change-table term in French", () => {
     expect(label("adult_change_table", "fr")).toBe("Table à langer pour adultes");
   });
+  it("keeps a generic changing table distinct from an adult change table", () => {
+    expect(FIELD_IDS).toContain("changing_table");
+    expect(ALIASES.change_table).toBe("changing_table");
+    expect(label("changing_table", "en")).toBe("Changing table");
+    expect(label("changing_table", "fr")).toBe("Table à langer");
+    expect(label("change_table", "en")).toBe(label("changing_table", "en"));
+    expect(label("change_table", "fr")).toBe(label("changing_table", "fr"));
+    expect(label("changing_table", "en")).not.toBe(label("adult_change_table", "en"));
+    expect(label("changing_table", "fr")).not.toBe(label("adult_change_table", "fr"));
+    expect(CATALOG.find((field) => field.id === "changing_table")?.needKey).toBe("changing_table");
+    expect(CATALOG.find((field) => field.id === "adult_change_table")?.needKey).toBe("adult_change_table");
+  });
   it("contains no advice, medical, model-name or scoring language", () => {
     for (const t of allCopy()) expect(t).not.toMatch(BANNED);
   });
