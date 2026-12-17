@@ -1,12 +1,12 @@
-import { booleanStatus, doorWidthMm } from "./fit.js";
+import { accessBoolean, doorWidthMm } from "../mobility.js";
 
 /**
  * Shared alias lists and the recorded-no conflict rule for pack records.
  * Used by the place page and the pack finders so both agree.
  *
- * Do not reuse packages/sci-fields/src/aliases.ts here: that map treats
- * `change_table` as `adult_change_table`. A generic changing table is not
- * an adult table, and a first-key walk of that map would over-claim.
+ * Adult change-table keys stay separate from a generic changing table.
+ * A first-key walk that folded `change_table` into an adult field would
+ * label the generic table as an adult table.
  */
 
 export type PackFactName = "name" | "address" | "stepFree" | "washroom" | "doorWidth" | "changeTable" | "parking";
@@ -74,8 +74,8 @@ export function resolveAliasKey(name: PackFactName, record: AliasFields): string
   if (present.length === 0) return undefined;
   const known = present.filter((candidate) => isKnown(record.fields[candidate]?.value));
   if (BOOLEAN_FACTS.has(name)) {
-    const nos = known.filter((candidate) => booleanStatus(record.fields[candidate]?.value) === "known-no");
-    const yeses = known.filter((candidate) => booleanStatus(record.fields[candidate]?.value) === "known-yes");
+    const nos = known.filter((candidate) => accessBoolean(record.fields[candidate]?.value) === "no");
+    const yeses = known.filter((candidate) => accessBoolean(record.fields[candidate]?.value) === "yes");
     if (nos.length > 0 && yeses.length > 0) return nos[0];
     if (known.length > 0) return known[0];
     return present[0];
@@ -96,16 +96,16 @@ export function resolveAliasKey(name: PackFactName, record: AliasFields): string
  */
 export function adultChangeVerdict(record: AliasFields): AdultChangeVerdict | null {
   const adultPresent = ADULT_CHANGE_KEYS.some((key) => key in record.fields);
-  const adultStatuses = ADULT_CHANGE_KEYS.map((key) => booleanStatus(read(record, key)));
-  const adultYes = adultStatuses.some((status) => status === "known-yes");
-  const adultNo = adultStatuses.some((status) => status === "known-no");
+  const adultStatuses = ADULT_CHANGE_KEYS.map((key) => accessBoolean(read(record, key)));
+  const adultYes = adultStatuses.some((status) => status === "yes");
+  const adultNo = adultStatuses.some((status) => status === "no");
   if (adultYes && adultNo) return "no";
   if (adultYes) return "yes";
   if (adultNo) return "no";
   const genericValues = GENERIC_CHANGE_KEYS.map((key) => read(record, key));
   const genericPresent = GENERIC_CHANGE_KEYS.some((key) => key in record.fields);
   if (adultPresent) return "unknown";
-  if (genericValues.some((value) => booleanStatus(value) === "known-no")) return "no";
-  if (genericValues.some((value) => booleanStatus(value) === "known-yes") || genericPresent) return "unknown";
+  if (genericValues.some((value) => accessBoolean(value) === "no")) return "no";
+  if (genericValues.some((value) => accessBoolean(value) === "yes") || genericPresent) return "unknown";
   return null;
 }

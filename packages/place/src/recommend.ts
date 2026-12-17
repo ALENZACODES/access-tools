@@ -1,5 +1,6 @@
 import { evidenceComplete } from "./evidence.js";
 import { copy, phrase } from "./i18n.js";
+import { compareMobilityProfile } from "./mobility.js";
 import type { ChargingPoint, DatasetStatus, Lang, ParkingBay, PlaceRecord, Provenance, Washroom } from "./types.js";
 
 /**
@@ -88,10 +89,8 @@ export function rangeNote(distanceMetres: number | null, userTestedRangeMetres: 
   return phrase("range.note", lang, { range: userTestedRangeMetres, distance });
 }
 
-export function transferSideMatches(side: "left" | "right" | "both" | null, needed: "left" | "right" | "both"): boolean {
-  if (side === null) return false;
-  if (needed === "both") return side === "both";
-  return side === needed || side === "both";
+export function transferSideMatches(side: unknown, needed: unknown): boolean {
+  return compareMobilityProfile({ transferSide: needed }, { transferSide: side }).transferSide === "yes";
 }
 
 export function placeHasAdultChangeTable(place: PlaceRecord): boolean {

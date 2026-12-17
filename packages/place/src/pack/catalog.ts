@@ -63,6 +63,7 @@ const FIELD_LABELS: Record<string, CopyKey> = {
   adult_changing_table: "pack.field-key.adult-changing-table",
   adult_change_table: "pack.field-key.adult-change-table",
   changing_table: "pack.field-key.changing-table",
+  change_table: "pack.field-key.changing-table",
   "parking:wheelchair": "pack.field-key.parking-wheelchair",
   "disabled:parking": "pack.field-key.disabled-parking",
   accessible_parking: "pack.field-key.accessible-parking",

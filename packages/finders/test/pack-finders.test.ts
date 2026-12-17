@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { finderCopy } from "../src/i18n.js";
 import { adultChangeVerdict, queryPackFinders, WASHROOM_KEYS } from "../src/pack-finders.js";
 import type { PackManifest, PackRecord, PackSource, PackSourceEntry, Tranche } from "../src/pack-types.js";
 import { readFileSync } from "node:fs";
@@ -149,6 +150,19 @@ describe("pack-backed finders", () => {
     expect(row?.fields.map((field) => field.key)).toEqual(expect.arrayContaining(["changing_table:adult", "adult_changing_table", "changing_table"]));
     expect(row?.fields.find((field) => field.key === "changing_table:adult")?.unknown).toBe(true);
     expect(row?.fields.find((field) => field.key === "adult_changing_table")).toMatchObject({ value: "yes", unknown: false });
+  });
+
+  it("does not label a generic changing table as an adult change table", () => {
+    for (const lang of ["en", "fr"] as const) {
+      expect(finderCopy("finder.pack.field.changing_table", lang)).not.toBe(finderCopy("finder.pack.field.adult_changing_table", lang));
+      expect(finderCopy("finder.pack.field.change_table", lang)).toBe(finderCopy("finder.pack.field.changing_table", lang));
+    }
+    expect(finderCopy("finder.pack.field.changing_table", "en")).toBe("Changing table");
+    expect(finderCopy("finder.pack.field.changing_table", "fr")).toBe("Table à langer");
+    expect(finderCopy("finder.pack.field.changing_table", "fr")).not.toMatch(/adultes/);
+    expect(finderCopy("finder.change-table", "en")).toBe("Change table");
+    expect(finderCopy("finder.change-table", "fr")).toBe("Table à langer");
+    expect(finderCopy("finder.washroom.heading", "fr")).not.toMatch(/pour adultes/);
   });
 
   it("keeps demonstration imports out of the shell entry graph", () => {

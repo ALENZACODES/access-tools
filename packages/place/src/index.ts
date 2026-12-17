@@ -32,6 +32,8 @@ export {
 } from "./pack/alias-resolve.js";
 export type { AdultChangeVerdict, PackFactName } from "./pack/alias-resolve.js";
 export { fitWithProfile } from "./pack/fit.js";
+export { compareMobilityProfile, lengthToMm, parseTransferSide, resolveStepFree } from "./mobility.js";
+export type { AccessVerdict, MobilityComparison, MobilityFacts, MobilityProfile } from "./mobility.js";
 export type { PackRecord, PackField, PackSourceEntry } from "./pack/pack-types.js";
 export type { PackPlaceProjection } from "./pack/projection.js";
 export type { FitItem, FitStatus } from "./pack/fit.js";
